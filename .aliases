@@ -5,7 +5,7 @@ alias bc='bc -l'
 alias cls='clear'
 alias cp='cp -i'
 alias df='df -H'
-alias dot='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+alias dot='git --git-dir=$HOME/dotfiles/.git --work-tree=$HOME'
 alias h='history 10'
 alias hh='history 20'
 alias hhh='history 40'
@@ -42,6 +42,7 @@ alias rm='rm -i'
 alias scon='buildscripts/scons.py --dbg=on --link-model=dynamic --ninja generate-ninja --variables-files=etc/scons/mongodbtoolchain_stable_clang.vars' ICECC=icecc CCACHE=ccache
 alias scon-static='buildscripts/scons.py ICECC=icecc CCACHE=ccache --dbg=on --link-model=static --ninja --build-tools=next --variables-files=etc/scons/mongodbtoolchain_testing_clang.vars'
 alias tmat='tmux atta -d -t 0'
+alias unbuffer='stdbuf --error 0'
 alias up='cd ..'
 alias upp='cd ../..'
 alias uppp='cd ../../..'
@@ -50,6 +51,6 @@ alias uppppp='cd ../../../../..'
 alias vi='nvim'
 alias wget='wget -c'
 
-agles() {
-	unbuffer ag "$@" | less -R
+rgles() {
+	stdbuf --error 0 rg "$@" | /opt/bin/less -R
 }
