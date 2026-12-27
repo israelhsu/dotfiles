@@ -19,23 +19,25 @@ export PATH="$PATH:/opt/node/bin" # Add NODE to PATH
 # Stuff for interactive shells only:
 if [[ $- == *i* ]]; then
 	if [ -f ~/.aliases ]; then . ~/.aliases; fi
-	
+
 	export TERMINFO=/opt/share/terminfo
+	export EDITOR=/opt/bin/nvim
+	export PAGER=/opt/bin/less
 
 	export HISTCONTROL=ignoreboth
-	export HISTSIZE=-1
-	export HISTFILESIZE=-1
+	export HISTSIZE=2000
+	export HISTFILESIZE=2000
 	shopt -s histappend
+
+	# set command-line keybindings to vim-style
+	set -o vi
+	export INPUTRC="$HOME/.inputrc"
 
 	source $HOME/bin/.git-prompt.sh
 
 	numcolors=$(tput colors)
 	if [ -n "$numcolors" ] && [ "$numcolors" -ge 8 ]; then
 		PS1="${debian_chroot:+($debian_chroot)}\[\e[0;2;36m\]$? \[\e[0;2;34m\]\A\[\e[m\] \[\e[0;34m\]\u@${HOSTNAME}\[\e[0;33m\]\w\[\e[0;2;33m\]\$(__git_ps1 \"|%s\")\[\e[1m\e[1;30;43m\]\$\[\e[m\] "
-		if [ -x /usr/bin/dircolors ]; then
-			test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-			alias ls='ls --color=auto'
-		fi
 	else
 		PS1='${debian_chroot:+($debian_chroot)}$? \A \u:\w$(__git_ps1 "(%s)")\$ '
 	fi
